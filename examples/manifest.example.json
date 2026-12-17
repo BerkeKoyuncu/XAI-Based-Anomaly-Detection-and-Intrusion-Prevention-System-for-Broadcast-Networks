@@ -1,0 +1,13 @@
+{
+  "schema_version": "bccc-flow-18.v1",
+  "normal_label": "Benign",
+  "attack_labels": ["Example-A", "Example-B"],
+  "group_column": null,
+  "split_seed": 42,
+  "files": [
+    {"path": "verified-normal-01.csv", "session": "session-01", "role": "train", "trusted_normal": true},
+    {"path": "verified-normal-02.csv", "session": "session-02", "role": "calibration", "trusted_normal": true},
+    {"path": "mixed-03.csv", "session": "session-03", "role": "validation", "trusted_normal": false},
+    {"path": "mixed-04.csv", "session": "session-04", "role": "test", "trusted_normal": false}
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "schema_version": "broadcast.v1.2s.60s",
+  "seed": 42,
+  "hidden": [32, 16, 4],
+  "epochs": 50,
+  "batch_size": 512,
+  "learning_rate": 0.001,
+  "log1p": false,
+  "threshold_quantile": 0.99
+}

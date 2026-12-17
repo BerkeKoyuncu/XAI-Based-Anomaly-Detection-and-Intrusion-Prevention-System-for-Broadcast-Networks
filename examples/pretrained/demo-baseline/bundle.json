@@ -1,0 +1,60 @@
+{
+  "version": "demo-baseline",
+  "created": "2026-12-17T08:52:59.099955+00:00",
+  "model": "DeepAutoencoder",
+  "names": [
+    "time_delta",
+    "num_frame",
+    "sum_frame_len",
+    "sum_frame_len_div_time",
+    "mean_frame_len",
+    "max_frame_len",
+    "min_frame_len",
+    "std_frame_len",
+    "num_arp_frame",
+    "arp_request_count",
+    "arp_reply_count",
+    "arp_gratuitous_count",
+    "num_dhcp_frame",
+    "num_stp_frame",
+    "num_cdp_frame",
+    "num_llc_frame",
+    "num_loop_frame",
+    "l2_protocol_diversity"
+  ],
+  "dataset_id": "834120993f959fc42094d4c89c582c456165118a46c931111d5f98cece83a824",
+  "synthetic": true,
+  "software": {
+    "project": "0.3.0",
+    "torch": "2.9.1+cpu",
+    "numpy": "2.3.5",
+    "python": "3.12.16"
+  },
+  "code_sha256": {
+    "__init__.py": "56b5e91c3bb77ab933c25fd65eba883419bdc5691cc94cb9dc840e8f4e3674eb",
+    "anomaly/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "anomaly/lifecycle.py": "081329d3567d74abd44ed2f1f4bbed21350568a8a55f160eadb1ce7e981a0ea1",
+    "anomaly/metrics.py": "3803ca3545230a14f1408ab626f04ff2c0a2f86145d71a27fb1b967617717bff",
+    "anomaly/model.py": "3fb5f2ad081f09f3bd67f3d5c247a2c00349cf043d340207011dddb3665059c0",
+    "anomaly/registry.py": "b958d9ed374ad5bf786b5561c77a4e676cf5a6cc41b0c2e41505560a50bc2ae5",
+    "anomaly/service.py": "678c77fb4ae5430f7b1e9b7842ba42ada44841870745773d5880d2b53ea4032e",
+    "api.py": "d939912625416fb2de41f282eabf78b4c031882f64d77b63e4b5d934560bbb98",
+    "cli.py": "1122c5535c5dfce6efc3921c5e4d0cd885e1a978fc59acb64a0017cf1d46cf21",
+    "common/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "common/contracts.py": "c632d8b623682355b3eb8e816fb00c63729308de2095e6f330caa241608561be",
+    "common/io.py": "f6968214fd054643ecfda6038c565d4c6a938eccbb7ad67b40b0082feabe25ee",
+    "common/schema.py": "a9f7c6e9a46256d184c1a51d658a9fc4a5c61ba6eccf7577603e8e75a797dbf3",
+    "data/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "data/dataset.py": "77808daab466b8730b884ec88f0ef96ba2b1faac333e63dfd5c8ad4fbbc9c044",
+    "data/demo.py": "43caec178591c734ead490db8a0b41fa37472778d4a4a44a6ac47e82db9d8571",
+    "data/windows.py": "ba490995c83d4c04d63d32d53d731038db27b837053604df51050d0e27dda4fd"
+  },
+  "checksums": {
+    "calibration.json": "2a5e64be154769af9ad7137a46f34cd520f2952adfd20030b4fedca796347e31",
+    "config.json": "ce07e676243df0ef39110127bcb2c248604102b902eeb56c7bfc64656445f905",
+    "loss.csv": "5ea9b9e5a7fcfd4f9a8864fb801680def5cf773bc046dd39bfb2933422b3cb60",
+    "weights.npz": "fbef02d6ed2acae224aceebc5b81052210038325bb4bba2434b522331f8fa2c9",
+    "dataset.json": "7ca189b3974f8515693aa46ba1d5268dcc62166eae2181d3922906b0aff15604",
+    "profile.json": "f20d7759ef60e4994d813b8b6bb9a6871eab6e822f98a291541da8cbc625e7ed"
+  }
+}

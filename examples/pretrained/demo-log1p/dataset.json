@@ -1,0 +1,69 @@
+{
+  "plan": {
+    "schema_version": "bccc-flow-18.v1",
+    "normal_label": "Benign",
+    "attack_labels": [
+      "synthetic_arp",
+      "synthetic_dhcp"
+    ],
+    "files": [
+      {
+        "path": "train.csv",
+        "session": "train",
+        "role": "train",
+        "trusted_normal": true
+      },
+      {
+        "path": "calibration.csv",
+        "session": "calibration",
+        "role": "calibration",
+        "trusted_normal": true
+      },
+      {
+        "path": "validation.csv",
+        "session": "validation",
+        "role": "validation",
+        "trusted_normal": false
+      },
+      {
+        "path": "test.csv",
+        "session": "test",
+        "role": "test",
+        "trusted_normal": false
+      }
+    ],
+    "synthetic": true
+  },
+  "stats": {
+    "train.csv": {
+      "rows": 4096,
+      "invalid_values": 0,
+      "train": 4096,
+      "sha256": "005a262fb5603d79c4274b71f7615a988caea8fccdc8e6e12231141cc5eae668"
+    },
+    "calibration.csv": {
+      "rows": 1200,
+      "invalid_values": 0,
+      "calibration": 1200,
+      "sha256": "1cad49548857fad1752ae3f4bb085beae4a44ba36959f8116d43c5bea4f1e6f5"
+    },
+    "validation.csv": {
+      "rows": 900,
+      "invalid_values": 0,
+      "validation": 900,
+      "sha256": "cc31a31c169db286039b1cfe9124570656e7f0b3d42db733898b6df19b5011f0"
+    },
+    "test.csv": {
+      "rows": 1200,
+      "invalid_values": 0,
+      "test": 1200,
+      "sha256": "6ab249438b398705fc12e74755f507a1e5ecc90a054151df9b08f33165fd359b"
+    }
+  },
+  "totals": {
+    "train": 4096,
+    "calibration": 1200,
+    "validation": 900,
+    "test": 1200
+  }
+}

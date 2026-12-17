@@ -1,0 +1,14 @@
+{
+  "schema_version": "bccc-flow-18.v1",
+  "seed": 42,
+  "hidden": [
+    32,
+    16,
+    4
+  ],
+  "epochs": 50,
+  "batch_size": 512,
+  "learning_rate": 0.001,
+  "log1p": true,
+  "threshold_quantile": 0.99
+}
