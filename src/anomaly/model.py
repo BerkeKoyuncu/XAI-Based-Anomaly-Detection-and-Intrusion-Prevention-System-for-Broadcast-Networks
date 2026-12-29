@@ -21,6 +21,7 @@ class Config(Contract):
     learning_rate: float = Field(gt=0)
     log1p: bool
     threshold_quantile: float = Field(gt=0, lt=1)
+    protocol_weight_power: float = Field(default=0.0, ge=0.0, le=1.0)
 
 
 def transform(x, log1p):

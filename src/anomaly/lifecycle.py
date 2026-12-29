@@ -21,6 +21,25 @@ def version_path(root: Path, version: str):
     return root / version
 
 
+def protocol_training_weights(raw, names, power):
+    if power == 0:
+        return None, {}
+    if "num_arp_frame" not in names or "num_dhcp_frame" not in names:
+        raise ValueError("Protocol weighting requires ARP and DHCP features")
+    arp = (raw[:, names.index("num_arp_frame")] > 0).astype(np.int64)
+    dhcp = (raw[:, names.index("num_dhcp_frame")] > 0).astype(np.int64)
+    groups = arp + 2 * dhcp
+    counts = np.bincount(groups, minlength=4)
+    weights = counts[groups].astype(np.float64) ** (-power)
+    weights /= weights.mean()
+    metadata = {
+        name: {"count": int(counts[i]), "weight": float(weights[groups == i][0])}
+        for i, name in enumerate(("Neither", "ARP", "DHCP", "Both"))
+        if counts[i] > 0
+    }
+    return torch.from_numpy(weights.astype(np.float32)), metadata
+
+
 def train(data: Dataset, config: Path, root: Path, version: str):
     path = version_path(root, version)
     if path.exists():
@@ -56,6 +75,11 @@ def train(data: Dataset, config: Path, root: Path, version: str):
             raise ValueError("Ölçekleme başarısız")
         return z
 
+    sample_weights, weighting_metadata = protocol_training_weights(
+        raw, data.schema.names, cfg.protocol_weight_power
+    )
+    if weighting_metadata:
+        profile["protocol_weighting"] = weighting_metadata
     tensor = torch.from_numpy(normalize(x))
     del raw, x
     history = []
@@ -64,12 +88,19 @@ def train(data: Dataset, config: Path, root: Path, version: str):
         for idx in torch.randperm(len(tensor)).split(cfg.batch_size):
             batch = tensor[idx]
             opt.zero_grad(set_to_none=True)
-            loss = nn_loss(model(batch), batch)
+            reconstructed = model(batch)
+            if sample_weights is None:
+                loss = nn_loss(reconstructed, batch)
+                reported_mse = loss
+            else:
+                row_mse = (reconstructed - batch).square().mean(dim=1)
+                loss = (row_mse * sample_weights[idx]).mean()
+                reported_mse = row_mse.mean()
             if not torch.isfinite(loss):
                 raise ValueError("Eğitim kaybı sonlu değil")
             loss.backward()
             opt.step()
-            total += loss.item() * len(idx)
+            total += reported_mse.item() * len(idx)
         history.append((epoch + 1, total / len(tensor)))
     model.eval()
     scores = np.concatenate(
