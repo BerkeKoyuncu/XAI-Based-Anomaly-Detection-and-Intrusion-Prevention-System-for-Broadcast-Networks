@@ -1,0 +1,22 @@
+{
+  "version": "bccc-006-s44-z8",
+  "dataset_id": "80a1c52e0d040266c94a51398dff293510a1343186b0d20d5e615fff2da83bc5",
+  "split": "validation",
+  "synthetic": false,
+  "threshold": 0.019431209191679955,
+  "bundle_sha256": "807a5872651ad46adf6fdf6fc263c5a1a640bd40ee3e820db00bb0f37c3bbf7c",
+  "summary": {
+    "n": 1023742,
+    "tp": 19248,
+    "fp": 18754,
+    "tn": 939325,
+    "fn": 46415,
+    "accuracy": 0.9363423596960952,
+    "precision": 0.5064996579127414,
+    "recall": 0.2931331191081736,
+    "fpr": 0.019574586229319294,
+    "f1": 0.371350021704529,
+    "roc_auc": 0.7004555911551685,
+    "average_precision": 0.3498328486217468
+  }
+}

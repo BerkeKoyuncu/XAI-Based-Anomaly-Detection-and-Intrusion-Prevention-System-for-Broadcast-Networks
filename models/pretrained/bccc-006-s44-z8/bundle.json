@@ -1,0 +1,33 @@
+{
+  "version": "bccc-006-s44-z8",
+  "model": "DeepAutoencoder",
+  "names": [
+    "time_delta",
+    "num_frame",
+    "sum_frame_len",
+    "sum_frame_len_div_time",
+    "mean_frame_len",
+    "max_frame_len",
+    "min_frame_len",
+    "std_frame_len",
+    "num_arp_frame",
+    "arp_request_count",
+    "arp_reply_count",
+    "arp_gratuitous_count",
+    "num_dhcp_frame",
+    "num_stp_frame",
+    "num_cdp_frame",
+    "num_llc_frame",
+    "num_loop_frame",
+    "l2_protocol_diversity"
+  ],
+  "dataset_id": "80a1c52e0d040266c94a51398dff293510a1343186b0d20d5e615fff2da83bc5",
+  "synthetic": false,
+  "purpose": "research-inference",
+  "checksums": {
+    "weights.npz": "6fb2f8f7358f0bfc8982909b6da30bfe792441d8b9872afea93f1a7d87f82f12",
+    "profile.json": "8982f5fa0eae2a7448cc00e9a678624c4067117f9fb0ea02881440524e7d7802",
+    "config.json": "257e8604228399299bb27ca6c81a45d1e9eb26ba12b4029a783c4f537e690992",
+    "calibration.json": "66fd8d69c11164238e7b9d831640e9b56c7b4c2eda1045fa52ec2a8c9ab6d749"
+  }
+}
